@@ -1191,29 +1191,28 @@ formData.append('attachment', pdfFile, fileName);
 
         // Generate Editorial & Creative Eco-Friendly Black-and-White 2-Page A4 PDF
         // (100% pure white background, zero dark fill boxes, crisp #000000 & #555555 line work)
-        function downloadEnrollmentPDF() ; 
+        function downloadEnrollmentPDF() {
         if (!lastSubmittedData) return;
-            doc.save(fileName);{
-            if (!lastSubmittedData) return;
 
-            if (!window.jspdf || !window.jspdf.jsPDF) {
-                showNotification(
-                    'error',
-                    'PDF Generator Unavailable',
-                    'The PDF library could not load. Please use the "Print B&W Receipt" button and choose "Save as PDF".'
-                );
-                return;
-            }
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+            showNotification(
+                'error',
+                'PDF Generator Unavailable',
+                'The PDF library could not load. Please use the "Print B&W Receipt" button and choose "Save as PDF".'
+            );
+            return;
+        }
 
-            const { jsPDF } = window.jspdf;
-            const safeName = (d.fullName || 'Employee').replace(/[^a-zA-Z0-9_-]/g, '_');
-            const fileName = `${d.ticketId}_${safeName}_MDM_EcoPrint_BW.pdf`;doc.save(fileName);
-            const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-            const d = lastSubmittedData;
-            const logoDataUrl = createMonochromeLogoDataURL();
-            const isoDate = new Date().toISOString().split('T')[0];
+        const { jsPDF } = window.jspdf;
+        const d = lastSubmittedData;
+        const safeName = (d.fullName || 'Employee').replace(/[^a-zA-Z0-9_-]/g, '_');
+        const fileName = `${d.ticketId}_${safeName}_MDM_EcoPrint_BW.pdf`;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const logoDataUrl = createMonochromeLogoDataURL();
+        const isoDate = new Date().toISOString().split('T')[0];
 
-           
+        doc.save(fileName);
+    }   
             // Pure Monochrome Palette (Ink-Saving Laser & Inkjet Friendly)
             const ink = [15, 15, 15];            // #0F0F0F Primary crisp line art & typography
             const white = [255, 255, 255];       // #FFFFFF Pure white fill for jsPDF spread (...white)
