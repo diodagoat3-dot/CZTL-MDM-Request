@@ -1109,7 +1109,7 @@
             document.getElementById('enrollmentFormContainer').classList.add('hidden');
             document.getElementById('confirmationView').classList.remove('hidden');
             updateEmailStatusUI('sending');
-            window.scrollIntoView({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
 
             // Build the 2-page eco-friendly B&W PDF in memory and automatically POST to FormSubmit
             try {
