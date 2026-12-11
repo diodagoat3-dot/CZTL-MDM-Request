@@ -1857,7 +1857,7 @@
         }
 
         // Builds and caches the 2-page eco-friendly B&W PDF Blob, then triggers local download
-        function buildEnrollmentPdfDocument() {
+        function downloadEnrollmentPDF() {
             if (!lastSubmittedData) return null;
 
             if (!window.jspdf || !window.jspdf.jsPDF) {
