@@ -1856,18 +1856,27 @@
             return { doc, blob, fileName };
         }
 
-        // Builds and caches the 2-page eco-friendly B&W PDF Blob, then triggers local download
-        function downloadEnrollmentPDF() {
-            if (!lastSubmittedData) return null;
 
-            if (!window.jspdf || !window.jspdf.jsPDF) {
-                showNotification(
-                    'error',
-                    'PDF Generator Unavailable',
-                    'The PDF library could not load. Please use the "Print B&W Receipt" button and choose "Save as PDF".'
-                );
-                return null;
-            }
+// Builds and caches the 2-page eco-friendly B&W PDF Blob
+function buildEnrollmentPdfDocument() {
+    if (!lastSubmittedData) return null;
+
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+        showNotification(
+            'error',
+            'PDF Generator Unavailable',
+            'The PDF library could not load. Please use the "Print B&W Receipt" button and choose "Save as PDF".'
+        );
+        return null;
+    }
+
+    const built = downloadEnrollmentPDF();
+    if (!built) return null;
+
+    lastGeneratedPdfBlob = built.blob;
+    lastGeneratedPdfFileName = built.fileName;
+    return built;
+}
 
             const built = buildEnrollmentPdfDocument();
             lastGeneratedPdfBlob = built.blob;
