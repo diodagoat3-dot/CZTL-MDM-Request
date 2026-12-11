@@ -1191,8 +1191,8 @@ formData.append('attachment', pdfFile, fileName);
 
         // Generate Editorial & Creative Eco-Friendly Black-and-White 2-Page A4 PDF
         // (100% pure white background, zero dark fill boxes, crisp #000000 & #555555 line work)
-        function downloadEnrollmentPDF() const safeName = (d.fullName || 'Employee').replace(/[^a-zA-Z0-9_-]/g, '_');
-            const fileName = `${d.ticketId}_${safeName}_MDM_EcoPrint_BW.pdf`;
+        function downloadEnrollmentPDF() ; 
+        if (!lastSubmittedData) return;
             doc.save(fileName);{
             if (!lastSubmittedData) return;
 
@@ -1206,6 +1206,8 @@ formData.append('attachment', pdfFile, fileName);
             }
 
             const { jsPDF } = window.jspdf;
+            const safeName = (d.fullName || 'Employee').replace(/[^a-zA-Z0-9_-]/g, '_');
+            const fileName = `${d.ticketId}_${safeName}_MDM_EcoPrint_BW.pdf`;doc.save(fileName);
             const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
             const d = lastSubmittedData;
             const logoDataUrl = createMonochromeLogoDataURL();
