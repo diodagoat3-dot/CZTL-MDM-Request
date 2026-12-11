@@ -673,9 +673,14 @@
                         <i class="fa-solid fa-print"></i>
                         <span>Print B&amp;W Receipt</span>
                     </button>
-                    <button type="button" onclick="downloadEnrollmentPDF()"const safeName = (d.fullName || 'Employee').replace(/[^a-zA-Z0-9_-]/g, '_');const fileName = `${d.ticketId}_${safeName}_MDM_EcoPrint_BW.pdf`;
-                    doc.save(fileName); 
-                        class="px-5 py-2.5 text-sm font-semibold text-white bg-brand-600 rounded-xl hover:bg-brand-700 transition-colors flex items-center space-x-2">
+                    <button type="button" onclick="downloadEnrollmentPDF()"
+                class="px-5 py-2.5 text-sm font-semibold text-white bg-brand-600 rounded-xl hover:bg-brand-700 transition-colors flex items-center space-x-2">
+                <i class="fa-solid fa-file-pdf"></i>
+                <span class="flex flex-col text-left leading-tight">
+                    <span>Download Eco-Print B&amp;W 2-Page PDF</span>
+                    <span class="text-[10px] font-normal text-brand-200">Ink-saving monochrome A4 layout</span>
+                </span>
+            </button>
                     <i class="fa-solid fa-file-pdf"></i>
                         <i class="fa-solid fa-file-pdf"></i>
                         <span class="flex flex-col text-left leading-tight">
@@ -1186,7 +1191,9 @@ formData.append('attachment', pdfFile, fileName);
 
         // Generate Editorial & Creative Eco-Friendly Black-and-White 2-Page A4 PDF
         // (100% pure white background, zero dark fill boxes, crisp #000000 & #555555 line work)
-        function downloadEnrollmentPDF() {
+        function downloadEnrollmentPDF() const safeName = (d.fullName || 'Employee').replace(/[^a-zA-Z0-9_-]/g, '_');
+            const fileName = `${d.ticketId}_${safeName}_MDM_EcoPrint_BW.pdf`;
+            doc.save(fileName);{
             if (!lastSubmittedData) return;
 
             if (!window.jspdf || !window.jspdf.jsPDF) {
