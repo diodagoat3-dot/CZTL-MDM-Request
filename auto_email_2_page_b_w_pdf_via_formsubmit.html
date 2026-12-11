@@ -1878,13 +1878,8 @@ function buildEnrollmentPdfDocument() {
     return built;
 }
 
-            const built = buildEnrollmentPdfDocument();
-            lastGeneratedPdfBlob = built.blob;
-            lastGeneratedPdfFileName = built.fileName;
-            return built;
-        }
 
-        function downloadEnrollmentPDF() {
+        function triggerEnrollmentPDFDownload() {
             const built = buildEnrollmentPdfDocument();
             if (!built) return;
             built.doc.save(built.fileName);
