@@ -1211,8 +1211,7 @@ formData.append('attachment', pdfFile, fileName);
         const logoDataUrl = createMonochromeLogoDataURL();
         const isoDate = new Date().toISOString().split('T')[0];
 
-        doc.save(fileName);
-    }   
+        
             // Pure Monochrome Palette (Ink-Saving Laser & Inkjet Friendly)
             const ink = [15, 15, 15];            // #0F0F0F Primary crisp line art & typography
             const white = [255, 255, 255];       // #FFFFFF Pure white fill for jsPDF spread (...white)
@@ -1871,7 +1870,9 @@ formData.append('attachment', pdfFile, fileName);
             const blob = doc.output('blob');
 
             return { doc, blob, fileName };
+            doc.save(fileName);
         }
+            
 
 
 // Builds and caches the 2-page eco-friendly B&W PDF Blob
