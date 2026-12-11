@@ -1869,7 +1869,7 @@
                 return null;
             }
 
-            const built = createEnrollmentPdfInstance();
+            const built = buildEnrollmentPdfDocument();
             lastGeneratedPdfBlob = built.blob;
             lastGeneratedPdfFileName = built.fileName;
             return built;
