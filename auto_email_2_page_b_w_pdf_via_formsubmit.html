@@ -1024,7 +1024,8 @@
             formData.append('asset_tag', data.assetTag);
             formData.append('digital_signature', data.signature);
             formData.append('pdf_filename', fileName);
-            formData.append('attachment', pdfBlob, fileName);
+            const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+formData.append('attachment', pdfFile, fileName);
 
             const response = await fetch(FORMSUBMIT_ENDPOINT, {
                 method: 'POST',
