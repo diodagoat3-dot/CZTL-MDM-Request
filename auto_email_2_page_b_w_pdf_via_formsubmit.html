@@ -1201,8 +1201,14 @@
             const logoDataUrl = createMonochromeLogoDataURL();
             const isoDate = new Date().toISOString().split('T')[0];
 
+           
             // Pure Monochrome Palette (Ink-Saving Laser & Inkjet Friendly)
             const ink = [15, 15, 15];            // #0F0F0F Primary crisp line art & typography
+            const white = [255, 255, 255];       // #FFFFFF Pure white fill for jsPDF spread (...white)
+            const slate = [85, 85, 85];          // #555555 Secondary muted monochrome labels
+            const ash = [180, 180, 180];         // #B4B4B4 Light rules & dashed leaders
+            const cornerR = 2.0;                 // Rounded card/box corner radius (mm)
+            // #0F0F0F Primary crisp line art & typography
             // Helper: Minimalist Corner Registration Crosshairs (+)
             function drawRegistrationMarks() {
                 // Intentionally omitted per design preference
